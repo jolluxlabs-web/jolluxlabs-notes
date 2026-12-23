@@ -302,14 +302,26 @@ img { max-width: 100% }
 .route-row small { color: var(--quiet); font-size: 13px; font-weight: 600 }
 .route-pill { flex: none; padding: 4px 14px; border: 1px solid var(--mint); border-radius: 999px; background: var(--mint-soft); color: #4f7a62; font-size: 14px; font-weight: 700; white-space: nowrap }
 .route-pill.two { border-color: #f0c9b4; background: var(--accent-soft); color: var(--bear) }
+
+/* 直線時間軸：左邊日期、中間圓點和直線、右邊事件。li.warn 標黃色、li.done 標綠色。 */
+.timeline { margin: 8px 0 26px; padding: 0; list-style: none }
+.timeline > li { position: relative; display: grid; grid-template-columns: 52px 1fr; column-gap: 40px; padding-bottom: 22px }
+.timeline > li:last-child { padding-bottom: 0 }
+.timeline > li::before { content: ''; position: absolute; left: 65px; top: 6px; width: 14px; height: 14px; box-sizing: border-box; border: 3px solid var(--accent); border-radius: 50%; background: #fff; z-index: 1 }
+.timeline > li:not(:last-child)::after { content: ''; position: absolute; left: 71px; top: 20px; bottom: -6px; width: 2px; background: var(--line) }
+.timeline > li.warn::before { border-color: var(--honey); background: var(--honey-soft) }
+.timeline > li.done::before { border-color: #4f7a62; background: var(--mint) }
+.timeline time { padding-top: 1px; color: var(--bear); font: 800 15px/1.5 var(--sans); text-align: right; white-space: nowrap }
+.timeline strong { display: block; font-size: 16px; line-height: 1.5 }
+.timeline small { display: block; margin-top: 2px; color: var(--quiet); font-size: 13px; font-weight: 600; line-height: 1.6 }
 /* 信用卡報銷表：金額和頻率不換行 */
 .card-table td:nth-child(2), .card-table td:nth-child(3) { white-space: nowrap }
 /* 面試文件清單：說明欄靠左，分組列加底色 */
 .doc-table th, .doc-table td { text-align: left }
 .doc-table tbody tr.group th { width: auto; padding: 10px 16px; background: var(--accent-soft); color: var(--bear); font: 15px/1.5 var(--round) }
-.article-body ol:not(.steps) { padding-left: 0; list-style: none; counter-reset: item }
-.article-body ol:not(.steps) > li { position: relative; padding-left: 36px; margin-bottom: 10px; counter-increment: item }
-.article-body ol:not(.steps) > li::before { content: counter(item); position: absolute; left: 0; top: .25em; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-soft); color: var(--bear); font: 800 12px/1 var(--sans) }
+.article-body ol:not(.steps):not(.timeline) { padding-left: 0; list-style: none; counter-reset: item }
+.article-body ol:not(.steps):not(.timeline) > li { position: relative; padding-left: 36px; margin-bottom: 10px; counter-increment: item }
+.article-body ol:not(.steps):not(.timeline) > li::before { content: counter(item); position: absolute; left: 0; top: .25em; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-soft); color: var(--bear); font: 800 12px/1 var(--sans) }
 .article-body ol + h3 { margin-top: 34px }
 .sources { margin-top: 36px; padding: 20px 22px; background: var(--mint-soft); border-radius: 22px }
 .sources h3 { margin-bottom: 8px }
@@ -376,3 +388,41 @@ img { max-width: 100% }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important }
 }
+
+/* ===== 文件清單（可以勾選） ===== */
+.article-body ul.checklist { display: grid; gap: 8px; margin: 0 0 22px }
+.article-body ul.checklist li { padding: 0; margin: 0 }
+.article-body ul.checklist li::before { content: none }
+.checklist label {
+  display: flex; align-items: flex-start; gap: 12px; padding: 10px 14px;
+  background: var(--paper); border: 2px solid var(--line); border-radius: 14px;
+  cursor: pointer; transition: border-color .2s, background .2s;
+}
+.checklist label:hover { border-color: var(--honey) }
+.checklist li.required label { border-color: #ecc3a8; background: #fffaf5 }
+.checklist input {
+  appearance: none; flex: none; display: grid; place-items: center;
+  width: 24px; height: 24px; margin: 2px 0 0; border: 2px solid var(--accent); border-radius: 8px;
+  background: #fff; cursor: pointer;
+}
+.checklist input::after { content: '✓'; color: #fff; font: 800 15px/1 var(--sans); transform: scale(0); transition: transform .15s }
+.checklist input:checked { background: #4c9a74; border-color: #4c9a74 }
+.checklist input:checked::after { transform: scale(1) }
+.checklist input:focus-visible { outline: 3px dashed var(--accent); outline-offset: 2px }
+.checklist span { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px }
+.checklist small { flex-basis: 100%; color: var(--muted); font-size: 14px; line-height: 1.6 }
+.checklist label:has(input:checked) { background: var(--mint-soft); border-color: var(--mint) }
+.checklist label:has(input:checked) span > strong { color: var(--muted); text-decoration: line-through; text-decoration-color: #4c9a74 }
+.must {
+  display: inline-block; padding: 0 9px; border-radius: 999px;
+  background: var(--bear); color: #fff; font: 800 12px/1.7 var(--sans); font-style: normal; letter-spacing: .05em;
+}
+.checklist-hint { font-size: 15px; color: var(--muted) }
+.checklist-hint .must { margin: 0 4px; vertical-align: 1px }
+.checklist small .hl { color: var(--bear); background: linear-gradient(transparent 58%, var(--honey) 58%) }
+
+/* 網友案例表：欄位多，窄螢幕改成左右滑動 */
+.compare-table.cases table { min-width: 620px }
+.compare-table.cases th, .compare-table.cases td { white-space: nowrap }
+.article-body a.map-link { display: inline-flex; align-items: center; gap: 6px; padding: 2px 12px 2px 8px; border-radius: 999px; background: var(--honey-soft); text-decoration: none }
+.article-body a.map-link:hover { background: var(--honey); color: var(--ink) }
