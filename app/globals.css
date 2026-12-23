@@ -130,7 +130,6 @@ img { max-width: 100% }
 .note-copy small, .entry-copy > span { color: var(--muted); font-size: 13px; line-height: 1.7 }
 .note-meta, .entry-meta { flex: none; text-align: right; color: var(--quiet); font-size: 13px; font-weight: 700; line-height: 1.7; padding-right: 6px }
 .entry-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px }
-.entry-meta span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft); color: var(--accent) }
 
 .site-footer { margin-top: 56px; padding: 22px 0 40px; text-align: center; color: var(--quiet); font: 13px var(--round); border-top: 2px dashed var(--line) }
 
