@@ -57,7 +57,6 @@ const entries: NoteEntry[] = [
     title: '回台灣 AIT 面試 H-1B：2026 年不能免面談，流程與文件整理',
     categorySlug: 'identity-documents',
     date: '2026-12-23',
-    draft: true,
     summary: 'H-1B、H-4 續簽已經不能免面談，台灣護照要回 AIT 辦。整理 2026 年新規定、預約步驟、文件清單、面試問題、221(g) 和費用。',
     coverImage: '/images/ait-h1b/cover-h1b.png',
     coverAlt: '封面文字：H-1B',
