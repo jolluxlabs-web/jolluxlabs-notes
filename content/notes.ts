@@ -53,6 +53,28 @@ export type Note = NoteEntry & {
 // 新文章先登記在這裡，首頁就會自動列出。
 const entries: NoteEntry[] = [
   {
+    slug: 'ait-h1b-visa-interview',
+    title: '回台灣 AIT 面試 H-1B：2026 年不能免面談，流程與文件整理',
+    categorySlug: 'identity-documents',
+    date: '2026-12-23',
+    summary: 'H-1B、H-4 續簽已經不能免面談，台灣護照要回 AIT 辦。整理 2026 年新規定、預約步驟、文件清單、面試問題、221(g) 和費用。',
+    coverImage: '/images/ait-h1b/cover-h1b.png',
+    coverAlt: '封面文字：H-1B',
+    intro: '在美國從 F-1 轉成 H-1B 的人，護照上沒有 H-1B 簽證，出國後要回美國，就得先回台灣到 AIT 面試。2025 年起免面談取消、社群帳號要公開，規定和以前的經驗文不太一樣。這篇依 AIT 和國務院公告整理，加上我 2026 年 12 月實際面試的時間軸，預約前仍請以最新公告為準。',
+    sections: [
+      { id: 'who', title: '誰需要回台灣面試' },
+      { id: 'rules', title: '2025～2026 年新規定' },
+      { id: 'steps', title: '申請步驟' },
+      { id: 'documents', title: '要準備哪些文件' },
+      { id: 'interview', title: '面試當天' },
+      { id: 'admin-processing', title: '被行政審查怎麼辦' },
+      { id: 'experience', title: '我的面試經驗' },
+      { id: 'cost', title: '要準備多少錢' },
+      { id: 'faq', title: '其他相關問題' },
+      { id: 'sources', title: '資料來源' },
+    ],
+  },
+  {
     slug: 'clear-plus',
     title: 'CLEAR+ 值得辦嗎？Amex 白金卡全額報銷，台灣護照也能申請',
     categorySlug: 'travel',

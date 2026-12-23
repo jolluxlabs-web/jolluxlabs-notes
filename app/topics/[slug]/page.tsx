@@ -54,7 +54,7 @@ export default async function TopicPage({ params }: Props) {
               {entries.map((note) => (
                 <Link className="topic-entry" href={note.href} key={note.slug}>
                   <span className="entry-thumb"><img src={note.coverImage} alt="" /></span><span className="entry-copy"><strong>{note.title}</strong><span>{note.summary}</span></span>
-                  <span className="entry-meta"><time dateTime={note.date}>{note.dateLabel}</time><span aria-hidden="true">↗</span></span>
+                  <span className="entry-meta"><time dateTime={note.date}>{note.dateLabel}</time></span>
                 </Link>
               ))}
             </div>
